@@ -1,0 +1,359 @@
+@font-face {
+  font-family: "IBM Plex Sans KR";
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url("fonts/ibm-plex-sans-kr-latin-400-normal.woff2") format("woff2");
+  unicode-range: U+0000-00FF,U+0131,U+0152-0153,U+2000-206F,U+2074,U+20AC,U+2122,U+2212;
+}
+
+@font-face {
+  font-family: "IBM Plex Sans KR";
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url("fonts/ibm-plex-sans-kr-korean-400-normal.woff2") format("woff2");
+  unicode-range: U+1100-11FF,U+3130-318F,U+A960-A97F,U+AC00-D7A3,U+D7B0-D7FF;
+}
+
+@font-face {
+  font-family: "IBM Plex Sans KR";
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+  src: url("fonts/ibm-plex-sans-kr-latin-600-normal.woff2") format("woff2");
+  unicode-range: U+0000-00FF,U+0131,U+0152-0153,U+2000-206F,U+2074,U+20AC,U+2122,U+2212;
+}
+
+@font-face {
+  font-family: "IBM Plex Sans KR";
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+  src: url("fonts/ibm-plex-sans-kr-korean-600-normal.woff2") format("woff2");
+  unicode-range: U+1100-11FF,U+3130-318F,U+A960-A97F,U+AC00-D7A3,U+D7B0-D7FF;
+}
+
+@font-face {
+  font-family: "IBM Plex Mono";
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url("fonts/ibm-plex-mono-latin-400-normal.woff2") format("woff2");
+}
+
+@font-face {
+  font-family: "IBM Plex Mono";
+  font-style: normal;
+  font-weight: 500;
+  font-display: swap;
+  src: url("fonts/ibm-plex-mono-latin-500-normal.woff2") format("woff2");
+}
+
+/* Hadal theme tokens generated from the design token spec. */
+:root {
+  /* 배경 = 수심→어둠 램프 (적색 ~10m, 주황 ~40m 소멸, 청록만 침투) */
+  --ab-bg-surface-hi: #1C84A1; /* 표층 상단 하이라이트 — 큰 수심차 그라데이션 */
+  --ab-bg-surface:    #156A7E; /* 표층 euphotic ~50m  — 최상단 헤더(절제) */
+  --ab-bg-twilight:   #105262; /* 상부 황혼대 ~200m */
+  --ab-bg-panel:      #0C3F4C; /* 중부 황혼대 ~500m  — 사이드바/패널 */
+  --ab-bg-editor:     #0A2E39; /* 심해 bathyal ~1000m — 에디터 본문 */
+  --ab-bg-abyss:      #06181F; /* 심연 1000m+         — 앱 베이스(청록빛 블랙) */
+
+  /* 발광 액센트 (해양 발광 ~75% 청록 470–490nm) */
+  --ab-glow-cyan:        #2DE2C4; /* 주 액센트 — 링크/활성/커서 */
+  --ab-glow-cyan-bright: #3BF0D8; /* hover/강조 */
+  --ab-glow-green:       #7CFF8A; /* 성공(GFP ~509nm) */
+  --ab-glow-purple:      #B86CFF; /* 보조 — 헤딩/태그(큰 텍스트만) */
+  --ab-glow-magenta:     #FF4FA3; /* 희소/선택 틴트 */
+  --ab-glow-red:         #FF2E2E; /* error(적색발광 희귀 예외) */
+
+  /* HUD 계기 (자연 심해 스펙트럼 밖 = 인공 계기등) */
+  --ab-hud-amber:        #FFB347; /* 주의/경고 텍스트 */
+  --ab-hud-amber-border: #E8920C; /* 경고 패널 보더 */
+
+  /* 텍스트 (순백 금지 — 할레이션 방지) */
+  --ab-text:        #E6F4F1; /* 본문 ~14:1 */
+  --ab-text-muted:  #8FB3B0; /* 보조 ~6–7:1 */
+  --ab-text-faint:  #6E9298; /* 비활성/주석 */
+
+  /* 효과 토큰 (Style Settings로 강도 조정 — Tier 3) */
+  --ab-glow-blur:     6px;
+  --ab-glow-spread:   0px;
+  --ab-glow-shadow:   0 0 var(--ab-glow-blur) var(--ab-glow-spread) color-mix(in srgb, var(--ab-glow-cyan) 60%, transparent);
+  --ab-panel-blur:    6px;   /* 반투명 HUD 패널 backdrop-filter */
+  --ab-radius:        6px;
+  --ab-mono: ui-monospace, "SFMono-Regular", "JetBrains Mono", Menlo, monospace;
+}
+
+.theme-dark {
+  /* 1) 색상 베이스 램프 재정의 → semantic 변수가 전부 이걸 참조하므로 파급 최대 */
+  --color-base-00: var(--ab-bg-abyss);    /* 최저 베이스 */
+  --color-base-10: var(--ab-bg-editor);   /* background-primary-alt(코드/테이블) */
+  --color-base-20: var(--ab-bg-panel);    /* background-secondary(사이드바/탭/상태바) */
+  --color-base-100: var(--ab-text);       /* text-normal */
+  --color-base-70: var(--ab-text-muted);  /* text-muted */
+  --color-base-50: var(--ab-text-faint);  /* text-faint */
+
+  /* 2) 배경 (color-base 참조와 별개로 직접 고정할 곳) */
+  --background-primary:     var(--ab-bg-editor);
+  --background-secondary:   var(--ab-bg-panel);
+
+  /* 3) 액센트 = HSL 3개만 재정의하면 전 UI 전파 (#2DE2C4 = hsl(170,76%,53%)) */
+  --accent-h: 170;
+  --accent-s: 76%;
+  --accent-l: 53%;
+
+  /* 4) callout/semantic 색 (Obsidian이 --color-* 를 callout에 직결) */
+  --color-cyan:   var(--ab-glow-cyan);    /* info/tip/important */
+  --color-green:  var(--ab-glow-green);   /* success */
+  --color-orange: var(--ab-hud-amber);    /* warning/question — HUD 앰버 */
+  --color-red:    var(--ab-glow-red);     /* error/bug/fail */
+  --color-purple: var(--ab-glow-purple);  /* example/note */
+
+  /* 5) 기타 */
+  --link-color: var(--ab-glow-cyan);
+  --link-color-hover: var(--ab-glow-cyan-bright);
+  --link-unresolved-color: var(--ab-glow-cyan);
+  --caret-color: var(--ab-glow-cyan-bright);
+  --checkbox-color: var(--ab-glow-green);
+  --checkbox-color-hover: var(--ab-glow-green);
+  --checkbox-border-color-hover: var(--ab-glow-cyan);
+  --tag-color: var(--ab-glow-cyan);
+  --tag-color-hover: var(--ab-glow-cyan-bright);
+  --tag-background: color-mix(in srgb, var(--ab-glow-cyan) 10%, transparent);
+  --tag-background-hover: color-mix(in srgb, var(--ab-glow-cyan) 16%, transparent);
+  --tag-border-color: color-mix(in srgb, var(--ab-glow-cyan) 58%, transparent);
+  --tag-border-color-hover: color-mix(in srgb, var(--ab-glow-cyan-bright) 75%, transparent);
+  --tag-border-width: 1px;
+  --text-selection: color-mix(in srgb, var(--ab-glow-magenta) 22%, transparent);
+  --background-modifier-border: color-mix(in srgb, var(--ab-glow-cyan) 18%, transparent);
+  --font-text-theme: "IBM Plex Sans KR";
+  --font-interface-theme: "IBM Plex Sans KR";
+  --font-monospace-theme: "IBM Plex Mono", ui-monospace, "SFMono-Regular", Menlo, monospace;
+  --heading-formatting: var(--ab-text-faint);
+}
+
+.markdown-source-view {
+  background: linear-gradient(
+    to bottom,
+    var(--ab-bg-surface-hi) 0%,
+    var(--ab-bg-surface) 18%,
+    var(--ab-bg-editor) 55%,
+    var(--ab-bg-abyss) 100%
+  );
+}
+
+.workspace-split.mod-root,
+.markdown-source-view.mod-cm6 {
+  position: relative;
+}
+
+.markdown-source-view.mod-cm6 {
+  overflow: hidden;
+}
+
+.markdown-source-view.mod-cm6 .cm-editor {
+  position: relative;
+  z-index: 1;
+}
+
+.mod-root .workspace-tabs .workspace-leaf {
+  z-index: 1;
+}
+
+.workspace-split.mod-root::before,
+.markdown-source-view.mod-cm6::before {
+  content: "";
+  position: absolute;
+  inset: 0 0 auto 0;
+  height: 42%;
+  pointer-events: none;
+  z-index: 0;
+  opacity: 0.1;
+  filter: blur(14px);
+  background:
+    linear-gradient(105deg, transparent 0 18%, color-mix(in srgb, var(--ab-glow-cyan) 34%, transparent) 20% 22%, transparent 30%),
+    linear-gradient(118deg, transparent 0 42%, color-mix(in srgb, var(--ab-glow-cyan-bright) 28%, transparent) 44% 46%, transparent 58%);
+}
+
+.workspace-split.mod-root::after,
+.markdown-source-view.mod-cm6::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+  background:
+    radial-gradient(ellipse at center, transparent 42%, color-mix(in srgb, var(--ab-bg-abyss) 64%, transparent) 100%),
+    radial-gradient(ellipse at bottom, color-mix(in srgb, var(--ab-bg-abyss) 78%, transparent) 0%, transparent 54%);
+}
+
+.metadata-property-value .internal-link,
+.markdown-rendered .internal-link,
+.cm-s-obsidian span.cm-hmd-internal-link {
+  text-shadow: 0 0 5px color-mix(in srgb, var(--ab-glow-cyan) 42%, transparent);
+}
+
+@media (hover: hover) {
+  .metadata-property-value .internal-link:hover,
+  .markdown-rendered .internal-link:hover,
+  .cm-s-obsidian span.cm-hmd-internal-link:hover {
+    text-shadow: 0 0 7px color-mix(in srgb, var(--ab-glow-cyan-bright) 58%, transparent);
+  }
+}
+
+.cm-s-obsidian .cm-cursor,
+.cm-s-obsidian .cm-dropCursor {
+  box-shadow: 0 0 6px color-mix(in srgb, var(--ab-glow-cyan-bright) 70%, transparent);
+}
+
+.markdown-source-view.mod-cm6 .cm-line.cm-active {
+  box-shadow: inset 2px 0 0 var(--ab-glow-cyan);
+}
+
+input[type=checkbox]:checked,
+.task-list-item-checkbox:checked {
+  box-shadow: 0 0 7px color-mix(in srgb, var(--ab-glow-green) 68%, transparent);
+}
+
+a.tag,
+.cm-hashtag {
+  box-shadow: 0 0 5px color-mix(in srgb, var(--ab-glow-cyan) 36%, transparent);
+}
+
+.workspace-ribbon {
+  --ribbon-width: 48px;
+  --ribbon-padding: 8px 5px;
+  --icon-color: var(--ab-text-muted);
+  --icon-color-hover: var(--ab-glow-cyan);
+  --icon-color-active: var(--ab-glow-cyan);
+  --icon-color-focused: var(--ab-glow-cyan);
+  background-color: color-mix(in srgb, var(--ab-bg-panel) 78%, transparent);
+  border-right: 1px solid color-mix(in srgb, var(--ab-glow-cyan) 42%, transparent);
+  box-shadow:
+    inset -1px 0 0 color-mix(in srgb, var(--ab-glow-cyan) 18%, transparent),
+    inset 12px 0 20px color-mix(in srgb, var(--ab-bg-abyss) 62%, transparent);
+  padding: var(--ribbon-padding);
+}
+
+.workspace-ribbon.mod-left {
+  background-color: color-mix(in srgb, var(--ab-bg-panel) 78%, transparent);
+}
+
+.workspace-ribbon .side-dock-ribbon-action,
+.workspace-ribbon .clickable-icon {
+  color: var(--ab-text-muted);
+  border-radius: var(--ab-radius);
+}
+
+.workspace-ribbon .clickable-icon.side-dock-ribbon-action .svg-icon,
+.workspace-ribbon .clickable-icon .svg-icon {
+  --icon-size: 21px;
+  color: currentColor;
+}
+
+@media (hover: hover) {
+  .workspace-ribbon .side-dock-ribbon-action:hover,
+  .workspace-ribbon .clickable-icon:hover {
+    color: var(--ab-glow-cyan);
+    background-color: color-mix(in srgb, var(--ab-glow-cyan) 10%, transparent);
+    box-shadow: 0 0 10px color-mix(in srgb, var(--ab-glow-cyan) 32%, transparent);
+    filter: drop-shadow(0 0 4px color-mix(in srgb, var(--ab-glow-cyan) 45%, transparent));
+  }
+}
+
+.workspace-ribbon .side-dock-ribbon-action:active,
+.workspace-ribbon .clickable-icon:active,
+.workspace-ribbon .clickable-icon.is-active,
+.workspace-ribbon .clickable-icon.has-active-menu {
+  color: var(--ab-glow-cyan);
+  background-color: color-mix(in srgb, var(--ab-glow-cyan) 14%, transparent);
+  box-shadow:
+    inset 0 0 0 1px color-mix(in srgb, var(--ab-glow-cyan) 36%, transparent),
+    0 0 12px color-mix(in srgb, var(--ab-glow-cyan) 40%, transparent);
+  filter: drop-shadow(0 0 5px color-mix(in srgb, var(--ab-glow-cyan) 55%, transparent));
+}
+
+.markdown-source-view.mod-cm6 .cm-scroller,
+.markdown-source-view.mod-cm6 .cm-content,
+.markdown-source-view.mod-cm6 .cm-line,
+.markdown-preview-view,
+.markdown-rendered {
+  font-family: var(--font-text) !important;
+}
+
+.markdown-source-view.mod-cm6 .HyperMD-codeblock,
+.markdown-source-view.mod-cm6 .cm-inline-code,
+.markdown-rendered code,
+.markdown-rendered pre {
+  font-family: var(--font-monospace) !important;
+}
+
+/* ============================================================
+   GRAPH VIEW — 심해 발광 컬러그룹
+   ------------------------------------------------------------
+   캔버스 그래프는 .graph-view.color-* 클래스의 computed `color`를
+   읽어 노드/선/텍스트를 그린다. 모던 Obsidian은 이 클래스들이
+   --graph-* 변수를 참조하므로 변수 재정의로 대부분 제어하고,
+   변수가 없는 깊이 분기(color-fill-1..6)·하이라이트는 클래스 직접
+   오버라이드한다.
+   ============================================================ */
+.theme-dark {
+  --graph-node:            var(--ab-glow-cyan-bright);
+  --graph-node-focused:    color-mix(in srgb, var(--ab-glow-cyan-bright) 55%, white);
+  --graph-node-tag:        var(--ab-glow-magenta);
+  --graph-node-attachment: var(--ab-text-muted);
+  --graph-node-unresolved: var(--ab-text-faint);
+  --graph-line:            color-mix(in srgb, var(--ab-glow-cyan) 30%, transparent);
+  --graph-text:            var(--ab-text-muted);
+}
+
+.graph-view.color-fill {
+  color: var(--ab-glow-cyan-bright);
+}
+.graph-view.color-fill-focused {
+  color: color-mix(in srgb, var(--ab-glow-cyan-bright) 55%, white);
+}
+.graph-view.color-fill-tag {
+  color: var(--ab-glow-magenta);
+}
+.graph-view.color-fill-attachment {
+  color: var(--ab-text-muted);
+}
+.graph-view.color-fill-unresolved {
+  color: var(--ab-text-faint);
+}
+
+.graph-view.color-fill-1 { color: var(--ab-glow-cyan-bright); }
+.graph-view.color-fill-2 { color: color-mix(in srgb, var(--ab-glow-cyan) 78%, var(--ab-bg-twilight)); }
+.graph-view.color-fill-3 { color: color-mix(in srgb, var(--ab-glow-cyan) 56%, var(--ab-bg-twilight)); }
+.graph-view.color-fill-4 { color: var(--ab-text-muted); }
+.graph-view.color-fill-5 { color: color-mix(in srgb, var(--ab-text-muted) 70%, var(--ab-bg-panel)); }
+.graph-view.color-fill-6 { color: var(--ab-text-faint); }
+
+.graph-view.color-circle {
+  color: color-mix(in srgb, var(--ab-glow-cyan-bright) 80%, transparent);
+}
+
+.graph-view.color-line {
+  color: color-mix(in srgb, var(--ab-glow-cyan) 30%, transparent);
+}
+.graph-view.color-text {
+  color: var(--ab-text-muted);
+}
+.graph-view.color-arrow {
+  color: var(--ab-text-muted);
+}
+
+.graph-view.color-fill-highlight,
+.graph-view.color-line-highlight {
+  color: var(--ab-glow-cyan-bright);
+}
+
+.workspace-leaf-content[data-type="graph"] .view-content,
+.workspace-leaf-content[data-type="localgraph"] .view-content,
+.workspace-leaf-content[data-type="graph"] .graph-view,
+.workspace-leaf-content[data-type="localgraph"] .graph-view {
+  background-color: var(--ab-bg-abyss);
+}
